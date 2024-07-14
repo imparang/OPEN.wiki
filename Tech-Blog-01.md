@@ -271,7 +271,7 @@ private fun updateMessage(block: (MutableList<Message>) -> List<Message>) {
 
 
 ### SDK로 Adot과 대화하기
-![](%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA%202024-07-10%20%E1%84%8B%E1%85%A9%E1%84%92%E1%85%AE%209.43.50.png)
+<img width="503" alt="스크린샷 2024-07-10 오후 9 43 50 89e85a57cb794c498e143bcf1dab55ed" src="https://github.com/user-attachments/assets/92e7d70a-d38a-4a8c-a36d-41b5944bcd74">
 __Adot App__은 SDK를 활용하여 디바이스와 앱에서 Adot 플랫폼 연동을 지원하며, 이를 통해 텍스트와 음성 인터페이스 기반으로 AI Agent와 대화할 수 있습니다. SDK에서 제공되는 API 형식에 따라 요청을 Adot 플랫폼으로 전송하고, Adot 플랫폼의 처리 결과를 클라이언트에 전달합니다.
 
 
