@@ -534,7 +534,8 @@ private fun handleReactive(info: DirectiveInfo) {
 
 
 ### 마치며
-<img width="794" alt="스크린샷 2024-07-11 오전 11 27 50" src="https://github.com/imparang/OPEN/assets/59136391/78e9dc9b-11d4-47d0-9970-92568eaa7fff">
+<img width="794" alt="스크린샷 2024-07-15 오후 8 48 43" src="https://github.com/user-attachments/assets/2d78640d-b582-49c3-a96a-c17f56faab36">
+
 
 그렇게 완성한 Adot Simple Assistant App의 최종 시스템 아키텍처입니다.
 많은 우여곡절이 있었지만, 잘 마무리한거 같네요.
