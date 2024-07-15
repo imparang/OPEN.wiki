@@ -273,7 +273,7 @@ private fun updateMessage(block: (MutableList<Message>) -> List<Message>) {
 ### SDK로 Adot과 대화하기
 <img width="503" alt="스크린샷 2024-07-10 오후 9 43 50 89e85a57cb794c498e143bcf1dab55ed" src="https://github.com/user-attachments/assets/92e7d70a-d38a-4a8c-a36d-41b5944bcd74">
 
-__Adot App__은 SDK를 활용하여 디바이스와 앱에서 Adot 플랫폼 연동을 지원하며, 이를 통해 텍스트와 음성 인터페이스 기반으로 AI Agent와 대화할 수 있습니다. SDK에서 제공되는 API 형식에 따라 요청을 Adot 플랫폼으로 전송하고, Adot 플랫폼의 처리 결과를 클라이언트에 전달합니다.
+__Adot App__은 SDK를 활용하여 디바이스와 앱에서 Adot 플랫폼 연동을 지원하며, 이를 통해 텍스트와 음성 인터페이스 기반으로 AI Agent와 대화할 수 있습니다. Adot SDK에서 제공되는 API 형식에 따라 요청을 Adot 플랫폼으로 전송하고, 플랫폼의 처리 결과를 클라이언트에 전달합니다.
 
 
 #### Adot의 문을 열기
@@ -400,7 +400,7 @@ AsrResultStateSubject의 경우 ASRAgentInterface.OnResultListener를 채택하�
 
 ```kt
 class AsrResultStateSubject :  ASRAgentInterface.OnResultListener {
-    private var _state = MutableStateFlow(AsrResultState(NuguASRResult.none, "", ""))
+    private var _state = MutableStateFlow(AsrResultState(AdotASRResult.none, "", ""))
     val state: StateFlow<AsrResultState> get() = _state
  
  
@@ -409,11 +409,11 @@ class AsrResultStateSubject :  ASRAgentInterface.OnResultListener {
     }
  
     override fun onCancel(cause: ASRAgentInterface.CancelCause, header: Header) {
-        _state.value = AsrResultState(NuguASRResult.cancel, "", header.dialogRequestId)
+        _state.value = AsrResultState(AdotASRResult.cancel, "", header.dialogRequestId)
     }
  
     override fun onCompleteResult(result: String, header: Header) {
-        _state.value = AsrResultState(NuguASRResult.complete, result, header.dialogRequestId)
+        _state.value = AsrResultState(AdotASRResult.complete, result, header.dialogRequestId)
     }
  
     override fun onError(
@@ -421,25 +421,25 @@ class AsrResultStateSubject :  ASRAgentInterface.OnResultListener {
         header: Header,
         allowEffectBeep: Boolean
     ) {
-        _state.value = AsrResultState(NuguASRResult.error, type.name, header.dialogRequestId)
+        _state.value = AsrResultState(AdotASRResult.error, type.name, header.dialogRequestId)
     }
  
     override fun onNoneResult(header: Header) {
-        _state.value = AsrResultState(NuguASRResult.none, "", header.dialogRequestId)
+        _state.value = AsrResultState(AdotASRResult.none, "", header.dialogRequestId)
     }
  
     override fun onPartialResult(result: String, header: Header) {
-        _state.value = AsrResultState(NuguASRResult.partial, result, header.dialogRequestId)
+        _state.value = AsrResultState(AdotASRResult.partial, result, header.dialogRequestId)
     }
 }
  
 data class AsrResultState(
-    val result: NuguASRResult,
+    val result: AdotASRResult,
     val text: String,
     val dialogRequestId: String
 ) {
     fun getTextWithoutError(): String {
-        return if (result == NuguASRResult.partial || result == NuguASRResult.complete) text else ""
+        return if (result == AdotASRResult.partial || result == AdotASRResult.complete) text else ""
     }
 }
 ```
@@ -454,7 +454,7 @@ private val asrResultStateSubject = AsrResultStateSubject()
 val asrResultStateFlow: StateFlow<AsrResultState> =
         asrResultStateSubject.state
 private val dialogUXStateSubject = DialogUXStateSubject()
-private val dialogStateFlow: Flow<NuguDialogState> =
+private val dialogStateFlow: Flow<AdotDialogState> =
         dialogUXStateSubject.state
 ...
  
@@ -467,26 +467,26 @@ init {
 private fun observeVoiceChrome() {
     voiceChromeFlow = combine(
         dialogStateFlow.onStart {
-                emit(NuguDialogState.IDLE)
+                emit(AdotDialogState.IDLE)
             },
             asrResultStateFlow.onStart { // 기본세팅
                 emit(
                     AsrResultState(
-                        NuguASRResult.none,
+                        AdotASRResult.none,
                         "",
                         ""
                     )
                 )
             }) { dialog, asr ->
             when (dialog) {
-                NuguDialogState.EXPECTING_SPEECH -> {
+                AdotDialogState.EXPECTING_SPEECH -> {
                     VoiceChromeInfo(
                         VoiceChromeState.ListeningPassive,
                         asrMessage ?: "ListeningPassive"
                     )
                 }
-                NuguDialogState.IDLE,
-                NuguDialogState.SPEAKING
+                AdotDialogState.IDLE,
+                AdotDialogState.SPEAKING
                 -> {
                     VoiceChromeInfo(
                         VoiceChromeState.Idle,
@@ -545,9 +545,9 @@ private fun handleReactive(info: DirectiveInfo) {
 JT 프로젝트를 하고난 지금은 적지않은 변화를 맞이하게 되었죠. 
 만족스러움과 아쉬움이 공존하고 있지만 최선을 다했다는 게 중요하지 않나 생각합니다.
 
-결과적으로 이번 프로젝트의 세 가지 주요 개발 요건을 모두 완료했습니다. 이 과정에서 Adot의 명령 처리 로직에 대한 이해도가 크게 증가했으며, 검증된 NUGU SDk와 Adot App의 코드를 재활용하여 코드의 안정성도 확보할 수 있었습니다. 또한, 팀원들의 코드를 어느 정도 이해할 수 있게 되었고, 실제로 Adot App, NUGU SDK 샘플 앱, NUGU STB 미디어 에이전트 코드를 참고했습니다. 
+결과적으로 이번 프로젝트의 세 가지 주요 개발 요건을 모두 완료했습니다. 이 과정에서 Adot의 명령 처리 로직에 대한 이해도가 크게 증가했으며, 검증된 Adot SDk와 Adot App의 코드를 재활용하여 코드의 안정성도 확보할 수 있었습니다. 또한, 팀원들의 코드를 어느 정도 이해할 수 있게 되었고, 실제로 Adot App, Adot SDK 샘플 앱, Adot STB 미디어 에이전트 코드를 참고했습니다. 
 
-하지만 SDK와 플랫폼에 대한 이해 부족으로 인해 여러 가지 어려움을 겪기도 했습니다. T ID 서비스 로그인과 로그인 이후 에이닷 계정 로그인 시, ‘에이닷 poc ID와 에이닷용 인증서’를 제대로 등록하지 않았습니다. 또한, SDK에 디바이스 시스템 권한이 포함된 context 정보를 넘겨주어야 플랫폼 단에서 처리가 가능하다는 사실도, SDK에 새로운 Agent를 추가할 때는 Interface 규격에 맞는 context 데이터를 넘겨주어야 한다는 것도 알지 못하여 많은 시간이 소요되었습니다. 실제로 처리하기 어려운 이슈가 아니었음에도 이해도 부족으로 인해 발생한 문제에 아쉬움을 느꼈습니다. 더 적극적으로 팀원들에게 질문하고 커뮤니케이션 했다면 빠르게 해결할 수 있었다는 사실이 말입니다.
+하지만 Adot SDK와 플랫폼에 대한 이해 부족으로 인해 여러 가지 어려움을 겪기도 했습니다. T ID 서비스 로그인과 로그인 이후 에이닷 계정 로그인 시, ‘에이닷 poc ID와 에이닷용 인증서’를 제대로 등록하지 않았습니다. 또한, Adot SDK에 디바이스 시스템 권한이 포함된 context 정보를 넘겨주어야 플랫폼 단에서 처리가 가능하다는 사실도, SDK에 새로운 Agent를 추가할 때는 Interface 규격에 맞는 context 데이터를 넘겨주어야 한다는 것도 알지 못하여 많은 시간이 소요되었습니다. 실제로 처리하기 어려운 이슈가 아니었음에도 이해도 부족으로 인해 발생한 문제에 아쉬움을 느꼈습니다. 더 적극적으로 팀원들에게 질문하고 커뮤니케이션 했다면 빠르게 해결할 수 있었다는 사실이 말입니다.
 
 이번 프로젝트를 통해 정말 많은 것을 배웠고, 자신감도 많이 생겼습니다. 처음에는 모든 것이 낯설고 어려웠지만, 프로젝트가 진행될수록 성장하는 제 모습을 발견할 수 있었습니다. 특히, SDK와 플랫폼에 대한 이해가 부족하여 고생했지만, 이를 해결하는 과정에서 개발자로서의 역량이 한층 더 성장했다고 느꼈습니다.
 
