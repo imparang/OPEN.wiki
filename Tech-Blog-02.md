@@ -1,4 +1,4 @@
-# 비동기 프로그래밍의 새로운 세계: Coroutine & Flow
+# 비동기 프로그래밍의 새로운 세계: Coroutine & Flow 그리고 Observer 패턴
 ## Coroutine의 세계로
 ### Coroutine의 기본 개념
 
