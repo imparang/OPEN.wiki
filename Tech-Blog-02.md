@@ -18,6 +18,7 @@ Observer 패턴은 객체의 상태 변화를 감지하고 이를 다른 객체�
 쉽게 말하자면, 옵저버 패턴은 **객체 간의 일-대-다 종속성을 토대로 특정 객체의 변화를 여러 다른 객체들이 자동으로 감지하고 반응하는 패턴**이다.
 
 <img width="273" alt="스크린샷 2024-07-21 오후 5 28 54" src="https://github.com/user-attachments/assets/ddeaa0df-bf2f-4d53-b6bf-6e78b839d448">
+
 예를 들어, 유튜브 구독 시스템을 생각해보자.
 
 유튜브 채널(Observable)에서 새로운 비디오(Event)가 업로드 되고(발행되고), 그걸 유튜브 채널(Publisher)을 구독한 구독자(Subscriber)들이 수신하는 상황이다.
@@ -30,6 +31,7 @@ Observer 패턴은 객체의 상태 변화를 감지하고 이를 다른 객체�
 
 ### 옵저버 패턴 vs 브로드캐스트
 <img width="779" alt="스크린샷 2024-07-21 오후 5 29 13" src="https://github.com/user-attachments/assets/36f13836-e032-4cb4-84a3-a5c349abcc9e">
+
 안드로이드 개발에서 옵저버 패턴은 종종 브로드캐스트 메커니즘과 혼동될 수 있다. 두 패턴 모두 이벤트 기반 통신을 제공하지만, 중요한 차이가 있다.
 
 1. 범위
@@ -196,7 +198,7 @@ techChannel.uploadVideo("최신 스마트폰 리뷰")
 3. YouTubeChannel은 저장된 모든 Subscriber들의 `update()`메서드를 호출하여 새 동영상 정보를 전달한다.
 
 ### 옵저버 패턴의 핵심
-YouTubeChannel은 자신의 subscribers(구독자들)에게 새 도영상 정보를 전달해 주기 위해 실행하는 update() 메서드의 구체적인 구현 내용을 모른다.
+YouTubeChannel은 자신의 subscribers(구독자들)에게 새 동영상 정보를 전달해 주기 위해 실행하는 update() 메서드의 구체적인 구현 내용을 모른다.
 
 이는 옵저버 패턴의 핵심적인 특징이다.
 YouTubeChannel이 실행할 `update()` 메서드는 Subscriber가 정의한 것이다. 그렇다면 왜 YouTubeChannel이, Subscriber의 메서드를 실행해야 할까?
