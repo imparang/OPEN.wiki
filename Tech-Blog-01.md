@@ -11,7 +11,6 @@
 
 <br />
 <br />
-<br />
 
 ### Simple Assistant를 만들어가는 과정
 
@@ -41,7 +40,6 @@
 이제 준비가 끝났습니다.
 
 <br />
-<Br />
 
 #### 설계
 
@@ -68,7 +66,6 @@
     이 과정을 통해 저만의 최적의 설계를 찾아가고자 했습니다.
 
 
-<br />
 ##### 모든 것을 혼자 다 할 수는 없다
 
 처음에는 가장 기본적인 형태로 시작했습니다. 모든 로직을 액티비티에 구현하는 단순한 구조였습니다. 이는 빠르게 개발을 할 수 있는 방법이었습니다. 이러한 구조의 장점은 빠르고 간단하게 구현하여 액티비티가 마치 만능인 일당백처럼 보이게 만듭니다.
@@ -117,7 +114,6 @@ interface AuthApiService {
 
 개발이 진행되면서 이러한 단순한 접근 방식의 한계가 드러났습니다. 하나의 액티비티가 모든 역할을 수행하는 이 방식은 마치 한 사람이 모든 일을 처리하는 것처럼 효율적일 수 있지만, 규모가 커지면 커질수록 코드의 복잡성은 높아지고 유연함은 줄어들게 됩니다. 결과적으로 액티비티는 비대해졌고, Compose 컴포넌트의 통합이 필요해지면서 구조적 변화가 필요했습니다.
 
-<br/>
 
 ##### 나눌수록 가벼워진다
 
@@ -154,7 +150,6 @@ interface AuthApiService {
 
 하지만 액티비티, 프래그먼트 간의 데이터 전달과 Compose UI 내에서의 데이터 관리에서 어려움을 겪게 되었습니다.
 
-<br/>
 
 ##### 중앙 통제 센터의 필요성
 
@@ -232,7 +227,6 @@ fun MainChatScreen(
 
 하지만 이제는 ViewModel이 무거워졌습니다.
 
-<br/>
 
 ##### 역할 분담의 힘
 
@@ -295,7 +289,6 @@ private fun updateMessage(block: (MutableList<Message>) -> List<Message>) {
 정리하자면,
 초기에는 모든 로직을 액티비티에 몰아넣는 단순한 구조로 시작했지만, 개발이 진행됨에 따라 발생한 문제들을 해결하기 위해 점진적으로 구조를 개선해 나갔습니다. 이러한 과정에서 자연스럽게 MVVM 아키텍처를 도입하게 되었고, 이를 통해 데이터 로직과 UI 로직을 명확히 분리하여 효율적으로 관리할 수 있었습니다.
 
-<br/>
 <br/ >
 <br/>
 
@@ -307,7 +300,6 @@ private fun updateMessage(block: (MutableList<Message>) -> List<Message>) {
 
 Adot App은 SDK를 활용하여 디바이스와 앱에서 Adot 플랫폼 연동을 지원하며, 이를 통해 텍스트와 음성 인터페이스 기반으로 AI Agent와 대화할 수 있습니다. Adot SDK에서 제공되는 API 형식에 따라 요청을 Adot 플랫폼으로 전송하고, 플랫폼의 처리 결과를 클라이언트에 전달합니다.
 
-<br/>
 <br/>
 
 #### Adot의 문을 열기
@@ -321,7 +313,6 @@ Adot 연동을 위해서는 플랫폼에서 사용되는 poc id와 Adot용 인�
 
 인증 과정이 완료되면, SDK는 이 access token을 사용하여 Adot 플랫폼과의 통신을 시작합니다. 이를 통해 사용자는 Adot Agent와의 대화를 시작하고, 다양한 기능을 활용할 수 있게 됩니다.
 
-<br />
 <br/>
 
 #### Adot의 힘을 끌어내기
@@ -330,7 +321,6 @@ Adot의 AI Agent와 대화를 한다는 것은 단순히 음성 명령을 처리
 
 이 문제를 해결하기 위해 SDK는 사용자의 요청을 표준화된 인터페이스를 통해 플랫폼으로 전송하고, 처리 결과에 따라 다양한 기능을 수행할 수 있도록 합니다. 이 표준화된 인터페이스를 Capability Interface라고 합니다.
 
-<br/>
 
 ##### Capability Interface
 
@@ -343,13 +333,11 @@ Capability Interface는 디바이스의 기능을 제어하기 위한 규격으�
 Play 에서 제공하려는 기능에 따라 여러 개의 Capability Interface를 조합하여 디바이스로 전달할 수 있으며, 이를 통해 다양한 기능을 효율적으로 처리할 수 있습니다. 또한, Capability Interface와 1:1로 매핑되는 Capability Agent가 구현되어 있어, 미디어 재생과 같은 기능은 직접 실행하고, UI 구성과 같이 직접 실행할 수 없는 기능은 애플리케이션에 위임합니다.
 
 <br />
-<br />
 
 #### Adot의 능력을 발휘하기
 
 Simple Assistant에서 구현해야 하는 주요 기능은 음성 발화 입력에 대한 처리, AI Agent의 응답, 그리고 TTS 송출입니다. 다만, ‘날씨’ 와 같이 위치 권한을 포함한 context 정보를 함께 전달해야 올바른 응답이 서버로부터 내려올 수 있는 경우도 있습니다. 이처럼 각각의 Play에서 제공되는 기능을 사용하기 위해서 어떠한 Interface를 사용하면 좋을지 판단하고, 해당 Interface 규격에 맞게 Agent 내에서 다양한 로직을 수행하도록 작성하면 됩니다.
 
-<br />
 
 ##### Permission Agent 추가
 
@@ -375,7 +363,6 @@ Simple Assistant에서 특정 기능을 수행하기 위해서는 사용자의 �
             })
 ```
 
-<br/>
 
 ##### Adot Agent 추가
 
@@ -409,7 +396,6 @@ override fun provideState(...) {
 }
 ```
 
-<br/>
 
 ##### Adot / AudioPlayer DUX 구현
 
@@ -418,7 +404,6 @@ Adot Simple Assistant에서 시간, 날짜, 날씨, Q&A, 대화, 음악 등의 �
 이처럼 Adot SDK를 활용할 때 중요한 점은 어떤 기능을 사용할 것인지 판단하고, 해당 기능을 이루는 Capability Interface를 확인하는 것입니다. 그리고 Interface 규격에 맞게 Agent를 구성해야 하므로, 국소적으로 볼 것이 아니라 전반적으로 봐야 한다는 것입니다.
 
 <br />
-<Br />
 <br />
 
 ### Android Kotlin StateFlow 활용 여정
@@ -443,7 +428,6 @@ Adot에서는 서버와 통신하는 부분이 정말 많습니다. 위에서와
 크게 StateFlow와 SharedFlow를 사용하는 방법이 있을 것 같습니다.
 
 <br />
-<br />
 
 #### StateFlow냐 SharedFlow냐 그것이 문제로다
 
@@ -459,7 +443,6 @@ Flow는 Coroutine을 기반으로 하며 비동기식으로 값을 제어할 수
 
 
 <br />
-<Br />
 
 #### 그래서 StateFlow 어떻게 쓸건데
 
@@ -603,7 +586,6 @@ private fun handleReactive(info: DirectiveInfo) {
 
 <br />
 <br />
-<Br />
 
 ### 마치며
 
