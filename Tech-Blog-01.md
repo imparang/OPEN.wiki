@@ -11,7 +11,6 @@
 
 <br />
 <br />
-
 ### Simple Assistant를 만들어가는 과정
 
 ***
